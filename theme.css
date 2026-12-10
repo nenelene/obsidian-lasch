@@ -3,7 +3,7 @@
 name: Lasch
 id: lasch-theme-settings
 settings: 
-  - id: inline-title
+  - id: show-inline-title
     name: Inline File Title
     description: Show the inline file title in the workspace.
     type: toggle
