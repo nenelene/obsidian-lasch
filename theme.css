@@ -3,42 +3,19 @@
 name: Lasch
 id: lasch-theme-settings
 settings: 
-  - id: show-inline-title
-    name: Inline File Title
+  - 
+    id: show-inline-title
+    title: Inline File Title
     description: Show the inline file title in the workspace.
-    type: toggle
+    type: class-toggle
     default: false
-
-
+  -
+    id: disable-eb-garamond
+    title: Disable EB Garamond font
+    description: Disables the EB Garamond font, reverting back to Lato. 
+    type: class-toggle
+    default: false
 */
-/* square tabs and file explorer */
-.workspace .workspace-tab-header {
-  border-radius: 0 !important;
-}
-
-.workspace .workspace-tab-header::before,
-.workspace .workspace-tab-header::after,
-.workspace .workspace-tab-header-inner::before,
-.workspace .workspace-tab-header-inner::after {
-  border-radius: 0 !important;
-  display: none;
-}
-.workspace .workspace-file-explorer {
-  border-radius: 0 !important;
-}
-.nav-file-title,
-.nav-folder-title {
-  border-radius: 0 !important;
-}
-
-.nav-file-title.is-active {
-  border-left: 3px solid #e05252 !important;
-  padding-left: calc(var(--nav-item-padding-left, 12px) - 3px) !important;
-}
-
-.nav-folder-title {
-  font-weight: 700; 
-}
 
 /* fonts */
 /* font-face forces fonts onto the theme */
@@ -135,8 +112,41 @@ body {
   --font-interface-theme: "Lato", sans-serif;
   --font-monospace-theme: "iA Writer Duo", monospace;
 }
+/* Fallback when user toggles "Disable EB Garamond font" on */
+body.disable-eb-garamond {
+  --font-text-theme: "Lato", sans-serif;
+}
+
 /* interface settings */
   /* inline file title hidden by default (can be disabled) */
 body:not(.show-inline-title).inline-title {
-  display: none !important;
+  display: none;
+}
+/* square tabs and file explorer */
+.workspace .workspace-tab-header {
+  border-radius: 0;
+}
+
+.workspace .workspace-tab-header::before,
+.workspace .workspace-tab-header::after,
+.workspace .workspace-tab-header-inner::before,
+.workspace .workspace-tab-header-inner::after {
+  border-radius: 0;
+  display: none;
+}
+.workspace .workspace-file-explorer {
+  border-radius: 0;
+}
+.nav-file-title,
+.nav-folder-title {
+  border-radius: 0;
+}
+
+.nav-file-title.is-active {
+  border-left: 3px solid #e05252;
+  padding-left: calc(var(--nav-item-padding-left, 12px) - 3px);
+}
+
+.nav-folder-title {
+  font-weight: 700; 
 }
