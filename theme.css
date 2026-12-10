@@ -1,3 +1,16 @@
+/* STYLE SETTINGS */
+/* @settings
+name: Lasch Theme Settings
+id: lasch-theme-settings
+settings: 
+  - id: inline-title
+    name: Inline File Title
+    description: Show the inline file title in the workspace.
+    type: toggle
+    default: false
+
+
+*/
 /* square tabs and file explorer */
 .workspace .workspace-tab-header {
   border-radius: 0 !important;
@@ -121,4 +134,9 @@ body {
   --font-text-theme: "EB Garamond", serif;
   --font-interface-theme: "Lato", sans-serif;
   --font-monospace-theme: "iA Writer Duo", monospace;
+}
+/* interface settings */
+  /* inline file title hidden by default (can be disabled) */
+body:not(.show-inline-title).inline-title {
+  display: none !important;
 }
