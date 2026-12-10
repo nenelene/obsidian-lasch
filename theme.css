@@ -5,8 +5,7 @@ id: lasch-theme-settings
 settings: 
   - 
     id: show-inline-title
-    title: Inline File Title
-    description: Show the inline file title in the workspace.
+    title: Show inline file title
     type: class-toggle
     default: false
   -
@@ -15,6 +14,12 @@ settings:
     description: Disables the EB Garamond font, reverting back to Lato. 
     type: class-toggle
     default: false
+  - 
+    id: disable-italic-blockquotes
+    title: Disable italic blockquotes
+    type: class-toggle
+    default: false
+
 */
 
 /* fonts */
@@ -122,7 +127,7 @@ body.disable-eb-garamond {
 body:not(.show-inline-title).inline-title {
   display: none;
 }
-/* square tabs and file explorer */
+  /* square tabs and file explorer */
 .workspace .workspace-tab-header {
   border-radius: 0;
 }
@@ -149,4 +154,13 @@ body:not(.show-inline-title).inline-title {
 
 .nav-folder-title {
   font-weight: 700; 
+}
+/* editor settings */
+  /* blockquotes */
+body:not(.disable-italic-blockquotes) .markdown-source-view.mod-cm6.is-live-preview .HyperMD-quote {
+  font-style: italic;
+}
+
+body:not(.disable-italic-blockquotes) .markdown-rendered blockquote {
+  font-style: italic;
 }
